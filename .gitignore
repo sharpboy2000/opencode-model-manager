@@ -1,0 +1,4 @@
+node_modules/
+# Backups can hold API keys.
+opencode-models-*.json
+*.bak

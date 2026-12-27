@@ -1,0 +1,5 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Loads the plugin from this folder while it is being developed.
+  "plugins": ["../opencode-model-manager"]
+}

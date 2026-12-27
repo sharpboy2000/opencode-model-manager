@@ -1,0 +1,16 @@
+id = "opencode-model-manager"
+name = "Model Manager"
+version = "0.1.0"
+contract = "1.22"
+entry = "init.js"
+description = "Test every model, choose a proxy for each one, and pick a model by its results"
+capabilities = ["server-rpc"]
+
+[[stores]]
+name = "language"
+
+[[stores]]
+name = "grouped"
+
+[[stores]]
+name = "sort"

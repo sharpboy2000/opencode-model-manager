@@ -1,0 +1,26 @@
+{
+  "name": "opencode-model-manager",
+  "version": "0.1.0",
+  "description": "Test every model, choose a proxy for each one, and pick a model by its results in OpenCode Desktop",
+  "type": "module",
+  "license": "MIT",
+  "author": "sharpboy2000",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sharpboy2000/opencode-model-manager.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "proxy",
+    "models"
+  ],
+  "exports": {
+    ".": "./src/server.js",
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": [
+    "src",
+    "gui"
+  ]
+}
