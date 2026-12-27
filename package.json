@@ -1,7 +1,7 @@
 {
   "name": "opencode-model-manager",
   "version": "0.1.0",
-  "description": "Test every model, choose a proxy for each one, and pick a model by its results in OpenCode Desktop",
+  "description": "OpenCode Desktop plugin to test AI models, find new ones, add providers, set a proxy per model, and back up keys and models",
   "type": "module",
   "license": "MIT",
   "author": "sharpboy2000",
@@ -12,8 +12,16 @@
   "keywords": [
     "opencode",
     "opencode-plugin",
+    "opencode-desktop",
+    "ai-models",
+    "llm",
+    "model-manager",
     "proxy",
-    "models"
+    "socks5",
+    "openai-compatible",
+    "anthropic",
+    "openrouter",
+    "backup"
   ],
   "exports": {
     ".": "./src/server.js",
@@ -22,5 +30,7 @@
   "files": [
     "src",
     "gui"
-  ]
+  ],
+  "homepage": "https://github.com/sharpboy2000/opencode-model-manager#readme",
+  "bugs": "https://github.com/sharpboy2000/opencode-model-manager/issues"
 }

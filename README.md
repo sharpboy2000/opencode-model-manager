@@ -1,64 +1,136 @@
-# Model Manager for OpenCode Desktop
+# OpenCode Model Manager: test, find and manage AI models in OpenCode Desktop
 
-[فارسی](README.fa.md)
+**English** | [فارسی](README.fa.md)
 
-See which of your models work, how fast they answer, and which proxy each one needs, in one window beside the model picker.
+[![Release](https://img.shields.io/github/v/release/sharpboy2000/opencode-model-manager)](https://github.com/sharpboy2000/opencode-model-manager/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![Working models with their answer times](docs/models.jpg)
+A free, open-source **OpenCode plugin** for people with many models and providers. Test which models really work and how fast they answer, find new models, set a proxy for each one, and back everything up, in one window beside the model picker.
 
-## What it does
-
-- **Test models.** Test one, some or all of them, with or without a proxy. Each result shows the answer time, or why the model failed: no credit, bad key, region blocked and so on.
-- **Filter.** Combine provider, status, abilities, price, context size, answer time and release date.
-- **Find new models.** Ask your providers for models OpenCode does not list yet, test them, then add the ones that work.
-- **Add a provider.** Give an address and a key. The plugin finds the models of OpenAI-compatible and Anthropic-compatible services.
-- **Use proxies.** Set an HTTP, HTTPS or SOCKS5 proxy for one model or a whole provider.
-- **Back up and restore.** Save the models you choose with their providers, keys and proxies. Restoring only adds what is missing.
-- **English and Persian.**
-
-![The status filter](docs/filters.jpg)
-
-## Requirements
-
-OpenCode Desktop 2.6.7. The plugin was built and tested with this version, on Windows. It uses OpenCode's experimental interface API, so another version may need an update.
+![OpenCode Model Manager showing new AI models that passed the test, with their response times](docs/new-models.jpg)
 
 ## Install
 
-1. Download `opencode-model-manager-0.1.0.zip` from [Releases](https://github.com/sharpboy2000/opencode-model-manager/releases).
-2. Extract it into the `.config` folder of your user folder, so that this file exists:
-   - Windows: `C:\Users\<you>\.config\opencode-model-manager\package.json`
-   - macOS and Linux: `~/.config/opencode-model-manager/package.json`
-3. Open `.config/opencode/opencode.jsonc` (or `opencode.json`) in the same user folder and add the plugin. If the file already has a `plugins` list, add only the path to it.
+```sh
+opencode plugin add github:sharpboy2000/opencode-model-manager
+```
 
-   ```jsonc
-   {
-     "plugins": ["../opencode-model-manager"]
-   }
-   ```
+Restart OpenCode Desktop, open a project, and press **Enable** when it asks about Model Manager.
 
-4. Restart OpenCode Desktop, open a project, and press **Enable** when it asks about Model Manager.
+No `opencode` command on your computer? Add the plugin to `.config/opencode/opencode.jsonc` (or `opencode.json`) in your user folder. If the file already has a `plugins` list, add only the name to it.
 
-The button appears beside the model picker, under the message box, with the proxy of the current model next to it:
+```jsonc
+{
+  "plugins": ["github:sharpboy2000/opencode-model-manager"]
+}
+```
 
-![The button and the proxy list under the message box](docs/composer.jpg)
+The button appears under the message box, beside the model picker:
 
-To update, replace the folder with the one from the new release and restart OpenCode.
+![Model Manager button and proxy list beside the OpenCode model picker](docs/composer.jpg)
 
-## Good to know
+<details>
+<summary>Install from the ZIP file</summary>
 
-- A test sends one small request for each model and connection. This may use credit. Nothing is tested until you start it.
-- Test results, keys and proxies stay on your computer. A key is sent only to its own provider.
-- Proxy passwords are saved without encryption in OpenCode's local data.
-- A backup file holds your keys. Give it a password, or keep it somewhere safe.
-- A provider can run code on your computer. Restore only a backup you made or trust.
-- While models that are not added yet are being tested, "Model Manager test" may show for a moment in OpenCode's own list.
+1. Download the ZIP from [Releases](https://github.com/sharpboy2000/opencode-model-manager/releases).
+2. Extract it into the `.config` folder of your user folder, so that `.config/opencode-model-manager/package.json` exists.
+3. Put `"../opencode-model-manager"` in the `plugins` list shown above, and restart OpenCode.
 
-## Not in this version
+</details>
 
-- Turning models on and off, or turning off dead ones automatically
-- Changing the model of chosen sessions (this session and all sessions work)
-- Generation speed
-- Updating from the About tab
+## Features
+
+### Test every model and see why it fails
+
+Test one model, a filtered list, or all of them, with or without a proxy. You see the response time of each working model and the reason for each failure: no credit, bad key, no access, too many requests, region blocked, and more.
+
+![Model test results in OpenCode with the reason for each failure](docs/test-results.jpg)
+
+### Find new models from your providers
+
+Ask each provider for models that OpenCode does not list yet. Test them, then add all the working ones with one button.
+
+### See all your providers in one list
+
+Models are grouped by provider, with the number of models, working models and API keys. You can also sort by speed, price, context size or release date.
+
+![AI providers in OpenCode with their model and API key counts](docs/providers.jpg)
+
+### Combine filters
+
+Filter by provider, test status, abilities (tools, reasoning, images, PDF, audio, video), price, context size, response time and release date, all at once.
+
+| Status and failure reason | Abilities and price |
+|---|---|
+| ![Filter OpenCode models by test status](docs/filters-status.jpg) | ![Filter OpenCode models by abilities and price](docs/filters-abilities.jpg) |
+
+### Switch models with the fastest connection
+
+Double-click a model to see its results, choose its connection, and use it in this session or in all sessions of the project.
+
+![Model details with response time, proxy and session buttons](docs/model-details.jpg)
+
+### Add a custom provider
+
+Give an address and an API key. The plugin detects OpenAI-compatible and Anthropic-compatible services and finds their models. Nothing is saved until you add the models you want.
+
+![Add an OpenAI-compatible or Anthropic-compatible provider to OpenCode](docs/add-provider.jpg)
+
+### Use a different proxy for each model
+
+Add HTTP and SOCKS5 proxies, with a username and password if needed, and check their speed. Then set one for a single model or a whole provider.
+
+![SOCKS5 proxy with its response time in OpenCode](docs/proxies.jpg)
+
+![Add an HTTP or SOCKS5 proxy to OpenCode](docs/add-proxy.jpg)
+
+You can test the same models with several proxies at once and compare:
+
+![Test OpenCode models with and without a proxy](docs/test-with-proxy.jpg)
+
+### Back up and restore models, API keys and proxies
+
+Save the models you choose with their providers, keys and proxies, with an optional password. On another computer, open the file, test its models, and add only the ones you want. Nothing you already have is changed or deleted.
+
+![Back up OpenCode models and API keys with a password](docs/backup.jpg)
+
+![Restore OpenCode models from a backup file](docs/restore.jpg)
+
+### English and Persian
+
+![Model Manager in Persian](docs/models-fa.jpg)
+
+## Questions
+
+**Does testing cost money?**
+Each test sends one small request for each model and connection, which may use credit. Nothing is tested until you start it. Finding new models uses no credit.
+
+**Where are my API keys?**
+On your computer. A key is sent only to its own provider, and never shown in the window. A backup file does hold your keys, so give it a password or keep it somewhere safe.
+
+**Are proxy passwords encrypted?**
+Not yet. They are saved without encryption in OpenCode's local data.
+
+**Which versions work?**
+It was built and tested with OpenCode Desktop 2.6.7 on Windows. It uses OpenCode's experimental interface API, so other versions may need an update.
+
+**Is it safe to restore someone else's backup?**
+A provider can run code on your computer. Restore only a backup you made or trust.
+
+**Why do I see "Model Manager test" in OpenCode's list?**
+It may show for a moment while models that are not added yet are being tested.
+
+**How do I update?**
+Run `opencode plugin update`, or replace the folder if you used the ZIP file, then restart OpenCode.
+
+## Planned
+
+- Turn models on and off, and turn off dead ones automatically
+- Change the model of chosen sessions
+- Generation speed and history charts
+- Update from the About tab
+
+Found a problem or have an idea? [Open an issue](https://github.com/sharpboy2000/opencode-model-manager/issues). If the plugin helps you, a star helps others find it.
 
 ## License
 
