@@ -1,6 +1,6 @@
 id = "opencode-model-manager"
 name = "Model Manager"
-version = "0.1.0"
+version = "0.2.0"
 contract = "1.22"
 entry = "init.js"
 description = "Test every model, choose a proxy for each one, and pick a model by its results"
@@ -14,3 +14,12 @@ name = "grouped"
 
 [[stores]]
 name = "sort"
+
+[[stores]]
+name = "testMode"
+
+[[stores]]
+name = "testWait"
+
+[[stores]]
+name = "views"

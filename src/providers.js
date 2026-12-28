@@ -3,6 +3,9 @@ import { allProviders, BLOCKS } from "./config.js"
 
 /** Models that are being tested before they are added live for a moment under a provider with this prefix. */
 export const STAGE = "ocmm-test-"
+/** The groups the user made are providers whose id starts with this. */
+export const GROUP = "ocmm-group-"
+const own = (id) => id.startsWith(STAGE) || id.startsWith(GROUP)
 export const modelKey = (providerID, id) => `${providerID}\n${id}`
 const data = (listed) => listed.data ?? listed
 
@@ -33,8 +36,8 @@ export function configModel(model, block) {
 }
 
 export function providerTools(ctx) {
-  const active = async () => data(await ctx.provider.list()).filter((provider) => !provider.id.startsWith(STAGE))
-  const models = async () => data(await ctx.model.list()).filter((model) => !model.providerID.startsWith(STAGE))
+  const active = async () => data(await ctx.provider.list()).filter((provider) => !own(provider.id))
+  const models = async () => data(await ctx.model.list()).filter((model) => !own(model.providerID))
   const configKey = (config, id) => BLOCKS.map((block) => config[block]?.[id]).map((value) => value?.settings?.apiKey ?? value?.options?.apiKey).find((key) => typeof key === "string" && key)
 
   /** The key a provider uses now, or undefined for one that signs in another way. */
@@ -44,6 +47,13 @@ export function providerTools(ctx) {
     const value = connection && await ctx.integration.connection.resolve(connection)
     if (value) return value.type === "key" ? value.key : undefined
     return provider.settings?.apiKey
+  }
+
+  /** Whether a provider signs in with an account. Its login is renewed by OpenCode and cannot be used elsewhere. */
+  async function usesAccount(provider) {
+    const connection = await ctx.integration.connection.active(provider.integrationID ?? provider.id)
+    const value = connection && await ctx.integration.connection.resolve(connection)
+    return !!value && value.type !== "key"
   }
 
   /** How many keys and accounts each connected provider has, by name only. */
@@ -63,5 +73,5 @@ export function providerTools(ctx) {
     }
     return out
   }
-  return { active, models, keyOf, keyCounts, configKey }
+  return { active, models, keyOf, usesAccount, keyCounts, configKey }
 }

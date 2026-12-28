@@ -119,7 +119,7 @@ export function allProviders(directory) {
   return blocksOf([...globalFiles(), ...dirs.flatMap(inside), ...dirs.flatMap((dir) => inside(join(dir, ".opencode")))])
 }
 
-/** Writes providers into the user's own config, after a copy of the old file. Returns the path of the copy. */
+/** Writes providers into the user's own config, after a copy of the old file when `stamp` names one. Returns the path of the copy. */
 export async function writeProviders(changes, stamp) {
   if (!changes.length) return
   const dir = globalDir()
@@ -136,7 +136,7 @@ export async function writeProviders(changes, stamp) {
   if (!same(parse(text), expected)) throw new Error("The config file could not be changed safely, so nothing was written")
   await mkdir(dir, { recursive: true })
   let copy
-  if (old !== undefined) await copyFile(path, copy = `${path}.${stamp}.bak`)
+  if (old !== undefined && stamp) await copyFile(path, copy = `${path}.${stamp}.bak`)
   await writeFile(path, text, { mode: 0o600 })
   return copy
 }

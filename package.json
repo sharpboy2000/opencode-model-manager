@@ -1,6 +1,6 @@
 {
   "name": "opencode-model-manager",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "OpenCode Desktop plugin to test AI models, find new ones, add providers, set a proxy per model, and back up keys and models",
   "type": "module",
   "license": "MIT",

@@ -208,7 +208,7 @@ export function backups({ ctx, tools, proxies, routes, update }) {
   }
 
   /** Writes models into the config. `theirs` is the provider as another config had it, when there is one. */
-  async function writeModels(items) {
+  async function writeModels(items, copied = false) {
     const mine = await globalProviders()
     const everywhere = await allProviders(ctx.location.directory)
     const active = new Set((await tools.active()).map((provider) => provider.id))
@@ -228,11 +228,11 @@ export function backups({ ctx, tools, proxies, routes, update }) {
       const value = merge(old, next)
       if (Object.keys(next).length && !(old && same(old, value))) changes.push({ block, id, value })
     }
-    return writeProviders(changes, stampNow())
+    return writeProviders(changes, copied ? undefined : stampNow())
   }
 
   /** Adds the chosen models of the open file. What this computer already has always stays as it is. */
-  async function add({ models, extras }) {
+  async function add({ models, extras, copied }) {
     if (!opened) throw new Error("e_closed")
     const { file, candidates, localID } = opened
     const chosen = models.map(({ providerID, id, route }) => ({ ...candidates.get(modelKey(providerID, id)), route })).filter((item) => item.model)
@@ -240,7 +240,7 @@ export function backups({ ctx, tools, proxies, routes, update }) {
     const copy = await writeModels(chosen.map((item) => {
       const theirBlock = blockOf(file.config, item.source)
       return { model: item.model, theirBlock, theirs: file.config[theirBlock]?.[item.source] }
-    }))
+    }), copied)
 
     const integrations = new Map([...sources].map((id) => [providerOf(file, id)?.integrationID ?? id, id]))
     const keys = file.keys.filter((key) => extras || integrations.has(key.provider))
