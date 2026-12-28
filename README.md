@@ -142,7 +142,7 @@ A provider can run code on your computer. Restore only a backup you made or trus
 It may show for a moment while models that are not added yet are being tested.
 
 **How do I update?**
-Run `opencode plugin update`, or replace the folder if you used the ZIP file, then restart OpenCode.
+Run `opencode plugin update github:sharpboy2000/opencode-model-manager`, or replace the folder if you used the ZIP file, then restart OpenCode.
 
 ## Planned
 
