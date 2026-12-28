@@ -12,7 +12,7 @@ A free, open-source **OpenCode plugin** for people with many models and provider
 ## Install
 
 ```sh
-opencode plugin add github:sharpboy2000/opencode-model-manager
+opencode plugin add opencode-model-manager
 ```
 
 Restart OpenCode Desktop, open a project, and press **Enable** when it asks about Model Manager.
@@ -21,7 +21,7 @@ No `opencode` command on your computer? Add the plugin to `.config/opencode/open
 
 ```jsonc
 {
-  "plugins": ["github:sharpboy2000/opencode-model-manager"]
+  "plugins": ["opencode-model-manager"]
 }
 ```
 
@@ -142,7 +142,7 @@ A provider can run code on your computer. Restore only a backup you made or trus
 It may show for a moment while models that are not added yet are being tested.
 
 **How do I update?**
-Run `opencode plugin update github:sharpboy2000/opencode-model-manager`, or replace the folder if you used the ZIP file, then restart OpenCode.
+Run `opencode plugin update opencode-model-manager`, or replace the folder if you used the ZIP file, then restart OpenCode. If your `plugins` list says `github:sharpboy2000/opencode-model-manager`, use that name in the command.
 
 ## Planned
 

@@ -13,7 +13,7 @@
 </div>
 
 ```sh
-opencode plugin add github:sharpboy2000/opencode-model-manager
+opencode plugin add opencode-model-manager
 ```
 
 <div dir="rtl">
@@ -26,7 +26,7 @@ opencode plugin add github:sharpboy2000/opencode-model-manager
 
 ```jsonc
 {
-  "plugins": ["github:sharpboy2000/opencode-model-manager"]
+  "plugins": ["opencode-model-manager"]
 }
 ```
 
@@ -139,7 +139,7 @@ opencode plugin add github:sharpboy2000/opencode-model-manager
 پروایدر می‌تواند روی کامپیوتر شما کد اجرا کند. فقط پشتیبانی را بازیابی کنید که خودتان ساخته‌اید یا به آن اعتماد دارید.
 
 **چطور به‌روزرسانی کنم؟**
-دستور `opencode plugin update github:sharpboy2000/opencode-model-manager` را بزنید، یا اگر از زیپ نصب کرده‌اید پوشه را عوض کنید. بعد برنامه را دوباره باز کنید.
+دستور `opencode plugin update opencode-model-manager` را بزنید، یا اگر از زیپ نصب کرده‌اید پوشه را عوض کنید. بعد برنامه را دوباره باز کنید. اگر در فهرست `plugins` شما `github:sharpboy2000/opencode-model-manager` نوشته شده، همان نام را در دستور بنویسید.
 
 ## در برنامه
 
