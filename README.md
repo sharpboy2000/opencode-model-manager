@@ -50,7 +50,7 @@ Test one model, a filtered list, or all of them, with or without a proxy. You se
 
 Ask each provider for models that OpenCode does not list yet. Test them, then add all the working ones with one button.
 
-You can also test and add in the background: close the window and keep chatting while each working model is added by itself. If you stop, or OpenCode closes, press **Resume** to go on later.
+You can also test and add in the background: close the window and keep chatting while each working model is added by itself. If you stop it, the models that already worked are kept. If OpenCode closes in the middle, press **Continue** next time to test the rest.
 
 ### Group models and switch when one fails
 
